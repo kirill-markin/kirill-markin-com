@@ -76,7 +76,7 @@ export default function SamoDanniEoodPage() {
                 </header>
 
                 <p className={styles.intro}>
-                    {samoDanniEood.name} is a Bulgarian software company that builds and operates open-source apps.
+                    {samoDanniEood.name} is a Bulgarian software company. It provides software development and engineering services to companies in the United States and the United Kingdom, and builds and operates its own open-source apps.
                 </p>
 
                 <h2 className={styles.sectionTitle}>Company details</h2>
