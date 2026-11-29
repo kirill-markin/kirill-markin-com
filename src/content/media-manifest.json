@@ -324,6 +324,21 @@
     "bytes": 42418
   },
   {
+    "publicPath": "/articles/gmail-copy-code-otp-email.webp",
+    "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/7ba86254a56a06f41c93405b1f8703d18fa2965b3d533f356ddadf468ebc5e72.webp",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7ba86254a56a06f41c93405b1f8703d18fa2965b3d533f356ddadf468ebc5e72",
+    "bytes": 421556,
+    "original": {
+      "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/654e14a744dc56e9bebc78b191c815716f6024fcba04934b8e066db87df0d611.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "654e14a744dc56e9bebc78b191c815716f6024fcba04934b8e066db87df0d611",
+      "bytes": 3407152
+    }
+  },
+  {
     "publicPath": "/articles/habr-2022-07-12.webp",
     "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/112b15cd01b984de5e65d458fdb59627e0888c9b7f4737d8f7c9799e35777508.jpg",
     "width": 1001,
