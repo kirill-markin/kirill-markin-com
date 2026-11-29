@@ -33,7 +33,7 @@ export const servicesOtherData: ServiceOtherData[] = [
     logoUrl: "/services/expense-budget-tracker.webp",
     promoText: "",
     buttonText: "Open Website",
-    buttonUrl: "https://expense-budget-tracker.com/"
+    buttonUrl: "https://nentaf.com/"
   },
   {
     serviceId: "flashcards_open_source_app",

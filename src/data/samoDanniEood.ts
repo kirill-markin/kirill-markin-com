@@ -35,8 +35,8 @@ export interface Company {
 
 const COMPANY_PATH = '/samo-danni-eood/';
 
-// The organization and app @id values are shared with nibomo.com and
-// expense-budget-tracker.com, which reference these entities; keep them stable.
+// Keep the organization and app IDs aligned with the JSON-LD published by
+// nibomo.com and nentaf.com.
 export const samoDanniEood: Company = {
   path: COMPANY_PATH,
   url: `${SITE_URL}${COMPANY_PATH}`,
@@ -68,9 +68,9 @@ export const samoDanniEood: Company = {
       description: 'Open-source flashcards app with FSRS spaced repetition for web, iOS, and Android.',
     },
     {
-      schemaId: 'https://expense-budget-tracker.com/#software',
+      schemaId: 'https://nentaf.com/#software',
       name: 'Expense Budget Tracker',
-      url: 'https://expense-budget-tracker.com/',
+      url: 'https://nentaf.com/',
       description: 'Open-source expense and budget tracker.',
     },
     {

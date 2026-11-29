@@ -55,7 +55,7 @@ const Footer: React.FC<FooterProps> = ({
       openInNewTab: true
     },
     {
-      href: 'https://expense-budget-tracker.com/',
+      href: 'https://nentaf.com/',
       label: 'Expenses',
       openInNewTab: true
     },
