@@ -97,4 +97,4 @@ translations:
 
 我从 19 岁起就这样给公司做预算，这套方法放到个人财务上一样有效。
 
-我把自己正在用的工具做成了一个开源记账工具。你可以直接试试[在线演示](https://expense-budget-tracker.com/)，或者去 GitHub 看[源代码](https://github.com/kirill-markin/expense-budget-tracker)并自己部署。如果你想先从更简单的方式开始，用同样结构的表格也可以。关键是追踪每一笔交易、给它归类，并持续维护一个滚动 12 个月预算。AI 只是让数据录入这件事几乎消失了。
+我把自己正在用的工具做成了一个开源记账工具。你可以直接试试[在线演示](https://nentaf.com/)，或者去 GitHub 看[源代码](https://github.com/kirill-markin/expense-budget-tracker)并自己部署。如果你想先从更简单的方式开始，用同样结构的表格也可以。关键是追踪每一笔交易、给它归类，并持续维护一个滚动 12 个月预算。AI 只是让数据录入这件事几乎消失了。

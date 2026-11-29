@@ -94,4 +94,4 @@ It's knowing where my money is at all times and having a 12-month forecast I act
 
 I've been doing this for companies since I was 19. It works the same way for personal finances.
 
-I built the tool I use as an open-source expense tracker — you can try the [live demo](https://expense-budget-tracker.com/) or grab the [source code on GitHub](https://github.com/kirill-markin/expense-budget-tracker) and self-host it. If you want to start simpler, a spreadsheet with the same structure works too. The key is tracking every transaction, assigning categories, and maintaining a rolling 12-month budget. AI just makes the data entry disappear.
+I built the tool I use as an open-source expense tracker — you can try the [live demo](https://nentaf.com/) or grab the [source code on GitHub](https://github.com/kirill-markin/expense-budget-tracker) and self-host it. If you want to start simpler, a spreadsheet with the same structure works too. The key is tracking every transaction, assigning categories, and maintaining a rolling 12-month budget. AI just makes the data entry disappear.

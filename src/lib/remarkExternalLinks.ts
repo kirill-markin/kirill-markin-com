@@ -6,7 +6,7 @@ import { SITE_DOMAIN, SOCIAL_URLS } from '@/data/contacts';
 const DOMAIN_WHITELIST = [
     SITE_DOMAIN,
     'nibomo.com',
-    'expense-budget-tracker.com',
+    'nentaf.com',
 ];
 
 // Whitelist of specific URLs that we don't need to add rel="nofollow" to
