@@ -1,6 +1,7 @@
 ---
 title: "Trying to get Gmail’s Copy code button on OTP emails"
 date: 2026-11-29
+lastmod: 2026-11-29
 description: "Gmail’s Copy code button appeared on zero of 14 OTP emails sent through Resend. See the tested subjects, code formats, and hidden preheaders."
 tags: [gmail, email, authentication]
 thumbnailUrl: "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/7ba86254a56a06f41c93405b1f8703d18fa2965b3d533f356ddadf468ebc5e72.webp"
@@ -10,7 +11,9 @@ language: "en"
 
 # Trying to get Gmail’s Copy code button on OTP emails
 
-Gmail showed its native **Copy code** button on zero of the 14 Nentaf OTP emails an AI agent sent through Resend on November 29, 2026. I wanted to see if Nentaf’s sign-in emails could get that shortcut. An original verification code email from another service showed the button in a Gmail summary card above the message in the same work inbox.
+Gmail showed me this **Copy code** card above a verification email from another service. I wanted the same shortcut for Nentaf’s sign-in emails. An AI agent sent 14 test messages through Resend to the same inbox. Gmail showed the card on none of them.
+
+![Gmail’s native Copy code card on a verification email, cropped above the sender row.](https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/fca2b7503757b57521a84f2a4a0ffed220f6402c3ef13ee59b9fd45594a5d897.webp)
 
 | Test | What the agent tried | Messages with the card |
 | --- | --- | --- |
@@ -29,7 +32,7 @@ The other three used six-digit codes. One kept the code inline and used `One tim
 
 ## How the agent checked each email
 
-The agent used Nentaf’s authenticated production sender. It sent each test directly to the same work Gmail inbox in a separate conversation, using sample codes only. The production template stayed in place, and the experiment involved no customer emails.
+On November 29, 2026, the agent used Nentaf’s authenticated production sender. It sent each test directly to the same work Gmail inbox in a separate conversation, using sample codes only. The production template stayed in place, and the experiment involved no customer emails.
 
 The agent used the Gmail API to confirm all 14 arrivals and verify that the decoded plaintext and HTML matched the intended variants. It checked SPF, DKIM, and DMARC, then opened each email in desktop Gmail and looked for the native card above the message body.
 
@@ -42,3 +45,5 @@ Google describes how Gmail uses heuristics and machine learning for summary card
 Resend shows the **Copy code** button and describes how Gmail extracts a one-time password from an email. [Resend’s write-up on email verification](https://resend.com/blog/the-future-of-email-verification)
 
 I still don’t know how to make Gmail show **Copy code**. If you’re debugging an OTP email, use these 14 cases to narrow what you try next.
+
+If you’ve gotten Gmail to show **Copy code** for your own verification emails, please tell me what you changed and how you tested it.

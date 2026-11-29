@@ -324,6 +324,21 @@
     "bytes": 42418
   },
   {
+    "publicPath": "/articles/gmail-copy-code-card.webp",
+    "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/fca2b7503757b57521a84f2a4a0ffed220f6402c3ef13ee59b9fd45594a5d897.webp",
+    "width": 2000,
+    "height": 468,
+    "sha256": "fca2b7503757b57521a84f2a4a0ffed220f6402c3ef13ee59b9fd45594a5d897",
+    "bytes": 25408,
+    "original": {
+      "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/d850ae811bb42833ee38d1b08cede24fa85b35d9b27b8eda5467a313ed95098b.png",
+      "width": 2000,
+      "height": 468,
+      "sha256": "d850ae811bb42833ee38d1b08cede24fa85b35d9b27b8eda5467a313ed95098b",
+      "bytes": 113344
+    }
+  },
+  {
     "publicPath": "/articles/gmail-copy-code-otp-email.webp",
     "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/7ba86254a56a06f41c93405b1f8703d18fa2965b3d533f356ddadf468ebc5e72.webp",
     "width": 1672,
