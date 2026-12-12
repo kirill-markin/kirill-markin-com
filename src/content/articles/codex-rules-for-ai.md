@@ -1,7 +1,7 @@
 ---
 title: "Codex Rules: Global Instructions, AGENTS.md, and Mac App"
 date: 2026-03-08
-lastmod: 2026-05-20
+lastmod: 2026-12-12
 slug: "codex-rules-for-ai"
 description: "My Codex rules for AI: how I use Codex custom instructions, AGENTS.md, and the Mac app to keep the same coding patterns across different repos."
 tags: [productivity, codex, openai, ai]
@@ -27,29 +27,37 @@ OpenAI has both Codex CLI and the Mac app. Both work with the same general idea 
 
 Codex CLI already does this part well. The Mac app gives me a prettier and more pleasant shell around the same underlying Codex workflow. I still care about the same persistent development patterns. Strict typing, minimal diffs, explicit errors, no random fallbacks, docstrings in code instead of scattered explanations. I do not want to teach Codex that from scratch in every new task. I want that baseline there from the start.
 
-In practice, that lives in `Settings -> Personalization -> Custom instructions`.
-
-Under the hood, those app instructions map to personal `AGENTS.md`. Good. I get the nicer app experience without losing the CLI-style clarity of a real file.
-
 ## Where Codex Custom Instructions Actually Live
 
-If you only remember one screen from this article, make it this one.
-
-In the app, global instructions live under `Settings -> Personalization -> Custom instructions`. I would show that screen first.
-
-OpenAI's [Codex docs](https://developers.openai.com/codex/) say Codex can read a global instruction file from your Codex home directory, usually `~/.codex/AGENTS.md`. The [Codex settings docs](https://developers.openai.com/codex/config/) also say that editing custom instructions updates your personal instructions in `AGENTS.md`.
-
-That is exactly the model I want. I can use the app as the main interface without losing the clarity of a file behind it.
-
-So my mental model looks like this:
-
-1. Personal `~/.codex/AGENTS.md` for my cross-project defaults
-2. Repository `AGENTS.md` for team and repo guidance
-3. Codex app settings and repository guidance around those rules
-
-Here is the screen:
+On my Mac, I open **Settings → Personalization** to edit the personal instructions for the selected machine. Codex reads those instructions from `AGENTS.md` in its home directory, usually `~/.codex/AGENTS.md`. The screenshot shows the instructions editor. [Personalization settings](https://learn.chatgpt.com/docs/reference/settings#personalization)
 
 ![Codex app custom instructions and personal AGENTS.md for global coding rules](/articles/codex-personalization-custom-instructions.jpg)
+
+### A quick check with npm and pnpm
+
+In your personal `~/.codex/AGENTS.md`, set a default for JavaScript projects.
+
+```markdown
+- Use npm for JavaScript projects unless the project specifies a different package manager.
+```
+
+In `AGENTS.md` at the root of a Git repository, set the package manager and test command for that project.
+
+```markdown
+- Use pnpm as the package manager for this project.
+- Run tests with `pnpm test`.
+```
+
+With the Codex CLI signed in, run this from the repository root. [Codex CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-exec)
+
+```sh
+codex exec --sandbox read-only \
+  'Using the loaded instructions, summarize the package manager and test command for this repository. Do not run any commands.'
+```
+
+**Expected behavior.** Codex should report `pnpm` as the package manager and `pnpm test` as the test command. If you edit either file after a session starts, start a new session from the repository root to load the changes.
+
+`AGENTS.md` gives Codex development guidance. The separate [`.rules` feature](https://learn.chatgpt.com/docs/agent-configuration/rules) controls which commands Codex can run outside the sandbox.
 
 ## The Codex Rules I Actually Want Loaded Everywhere
 
@@ -137,11 +145,9 @@ It exists to remove repeated friction:
 
 Once these rules are loaded, the session gets much calmer.
 
-## Why I Put Global Rules Above Repository Rules
+## How Global and Project Rules Work Together
 
-Codex has good support for `AGENTS.md` layering. OpenAI documents a global file in `~/.codex/AGENTS.md`, then repo and nested directory files as the working directory gets more specific.
-
-That layering is useful, but the first layer still has to be mine.
+Codex loads personal instructions first. It then loads project instructions from the repository root down to the working directory. If guidance conflicts, project instructions take precedence over personal defaults, and a file closer to the working directory takes precedence over a broader project file. [OpenAI's AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 My personal file should answer:
 
