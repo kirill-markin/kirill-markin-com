@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Rules: CLAUDE.md Global Instructions for AI"
 date: 2026-03-08
-lastmod: 2026-05-20
+lastmod: 2026-12-12
 slug: "claude-code-rules-for-ai"
 description: "My Claude Code rules using global CLAUDE.md instructions. How I split personal and project rules so the agent keeps my coding patterns across repos."
 tags: [productivity, claude-code, ai, llm]
@@ -29,7 +29,7 @@ Now the baseline is already there before the repo even enters the conversation.
 
 ## Where I Keep My Claude Code Global Instructions
 
-Anthropic's [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview) split this into a few layers. `~/.claude/CLAUDE.md` is the user-wide file. `./CLAUDE.md` or `./.claude/CLAUDE.md` is the shared project layer. `CLAUDE.local.md` is for your own project notes that should stay out of git.
+Claude Code loads instructions from a few places. `~/.claude/CLAUDE.md` is the user-wide file. `./CLAUDE.md` or `./.claude/CLAUDE.md` is the shared project layer. `CLAUDE.local.md` is for your own project notes that should stay out of git. See [Anthropic's guide to Claude Code memory](https://code.claude.com/docs/en/memory).
 
 That is almost exactly how I want it:
 
@@ -42,6 +42,25 @@ I do not want to paste the same personal rules into every repository I open. If 
 Here is the version I am using right now in Claude Code:
 
 ![Claude Code global instructions in CLAUDE.md for persistent AI coding rules](/articles/claude-code-global-rules-terminal.jpg)
+
+### Try a Minimal Pair of CLAUDE.md Files
+
+Put preferences you want across repositories in `~/.claude/CLAUDE.md`.
+
+```markdown
+- Keep changes small and focused on the request.
+- Report only the checks you actually ran.
+```
+
+In an example Node.js repository, put the project's test command in `CLAUDE.md` at the repository root.
+
+```markdown
+- Run `npm test` from the repository root after changing code in `server/`.
+```
+
+Start a fresh Claude Code session with `claude` from the repository root. Run `/context all` and look under **Memory files** for both `~/.claude/CLAUDE.md` and the repository's `CLAUDE.md`.
+
+If either file is missing, check its path and the directory you launched Claude Code from, then open a fresh session.
 
 ## The Claude Code Rules I Actually Use
 

@@ -1,7 +1,7 @@
 ---
-title: "Codex 规则：如何用全局指令、AGENTS.md 和 Mac 应用在不同仓库中保持一致默认开发规则"
+title: "Codex 自定义指令与 AGENTS.md：在 Mac 上设置全局规则、项目规则并验证配置是否生效"
 date: 2026-03-21
-lastmod: 2026-05-20
+lastmod: 2026-12-12
 description: "这篇文章介绍我如何使用 Codex 自定义指令、个人与仓库级 AGENTS.md，以及 Mac 应用，让不同代码仓库从一开始就共享同一套编码规则、显式报错要求、最小改动原则和文档习惯，不必在每个新任务里反复重新说明，也让 Codex 进入任何仓库前就先带着这些长期有效的开发模式。"
 tags: [productivity, codex, openai, ai]
 publish: true
@@ -21,37 +21,35 @@ translations:
     slug: "qawaid-codex-lilthakaa-alistinaei"
 ---
 
-# Codex 规则：如何用全局指令、AGENTS.md 和 Mac 应用在不同仓库中保持一致默认开发规则
+# Codex 自定义指令与 AGENTS.md：全局和项目配置
 
 我认真开始用 Codex，其实也就一个月左右，主要是从 GPT-5.4 之后，我才明显觉得它顺手了不少。所以这不是一篇“经过五年实战检验”的经验总结。我的体会很简单：我不再把 Codex 当成另一个花哨的提示框，而是先给它一套稳定、长期有效的规则之后，它一下子就好用了。
 
-OpenAI 现在同时提供 Codex CLI 和 Mac 应用。对我来说，两者背后是同一套思路：长期指令、`AGENTS.md`、仓库规则，以及一个从一开始就带着我开发习惯的智能体。我更喜欢 Mac 应用，因为日常用起来，它确实比再开一个终端窗口舒服得多。
+我在终端里用 Codex CLI，也在 Mac 上的 ChatGPT 桌面应用里用 Codex。对我来说，两者背后是同一套思路：长期指令、`AGENTS.md`、仓库规则，以及一个从一开始就带着我开发习惯的智能体。我更喜欢桌面应用，因为日常用起来，它确实比再开一个终端窗口舒服得多。
 
 Codex CLI 在这方面本来就做得不错。Mac 应用只是把同一套工作流装进了一个更顺手、更舒服的界面里。我在意的还是那套稳定的开发习惯：严格类型、最小改动、显式报错、不要随手加兜底逻辑、把说明写进代码里的文档字符串，而不是散落在各处。我不想每接一个新任务，都重新把这些讲一遍。我希望这层默认规则从一开始就已经在。
 
-实际设置入口就在 `Settings -> Personalization -> Custom instructions`。
-
-再往下看，这些应用里的指令会映射到个人 `AGENTS.md`。这正合我意。我既能保留应用层面的便利，也不会失去真实文件带来的清晰感。
-
 ## Codex 自定义指令到底放在哪里
 
-如果你只记住这篇文章里的一个界面，那就记住这个。
+在 Mac 上打开 ChatGPT 桌面应用，按 `⌘,` 打开设置，在 **Settings → Personalization**（设置 → 个性化）中编辑本机的个人指令。详见 [OpenAI 的桌面应用设置文档](https://learn.chatgpt.com/docs/reference/settings#personalization)。
 
-在应用里，全局指令就在 `Settings -> Personalization -> Custom instructions`。如果这篇文章里只能先展示一个界面，我会先放这个。
+默认本机配置下，个人指令保存在 `~/.codex/AGENTS.md`，适合放跨项目通用的规则。仓库根目录的 `AGENTS.md` 则用来记录这个项目的命令和约定。详见 [OpenAI 的 Codex 指令指南](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)。
 
-OpenAI 的 [Codex 文档](https://developers.openai.com/codex/)说明，Codex 会从你的 Codex 主目录读取一个全局指令文件，通常是 `~/.codex/AGENTS.md`。[Codex 配置文档](https://developers.openai.com/codex/config/)也提到，编辑自定义指令会同步更新 `AGENTS.md`。
-
-这正是我想要的结构。我可以把应用当成主界面来用，同时保留背后真实文件带来的清晰边界。
-
-所以我脑子里对这套东西的理解是这样的：
-
-1. 个人 `~/.codex/AGENTS.md` 放跨项目通用的默认规则
-2. 仓库级 `AGENTS.md` 放团队和仓库特有的约束
-3. Codex 应用设置和仓库说明围绕这些规则展开
-
-对应的界面如下：
+下图是旧版 Codex Mac 应用的界面，图里的 “Custom instructions” 是当时编辑个人指令的区域。
 
 ![Codex 应用自定义指令与个人 AGENTS.md，用于全局编码规则](/articles/codex-personalization-custom-instructions.jpg)
+
+### Mac 快速上手
+
+把下面三条粘贴到 **Personalization** 里的个人指令编辑区，也可以直接写入 `~/.codex/AGENTS.md`。
+
+```markdown
+- 把改动限制在当前任务范围内，只改必要的内容。
+- 遇到错误要明确报错，说明失败原因，避免静默兜底。
+- 完成后，说明实际运行了哪些检查，以及每项检查的结果。
+```
+
+保存后，在本机新建一个 Codex 会话，发送“请概括当前会话适用的个人指令”，再核对回复是否涵盖这三条规则。详见 [OpenAI 的配置验证说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md#verify-your-setup)。
 
 ## 我真正希望 Codex 到处都默认加载的规则
 
@@ -170,7 +168,7 @@ Codex 对 `AGENTS.md` 的分层支持做得不错。OpenAI 文档里明确写了
 
 ## Mac 应用是主要使用界面，这一点很重要
 
-我现在最喜欢的部分，是新的 Codex Mac 应用。
+我现在最常用的是 Mac 桌面应用里的 Codex。
 
 这不是因为 CLI 不行。CLI 已经很好了。只是应用在日常使用里更舒服。底层还是同一个 Codex，只是外面换了一个更顺手的壳。
 
@@ -222,7 +220,7 @@ CLI 仍然重要，原因有几个：
 
 ### 1. 先在应用里写个人指令
 
-打开 Codex 应用设置，按 `Cmd+,`，进入 `Personalization`，先把自定义指令写在那里。虽然我脑子里还是会把它理解成 `~/.codex/AGENTS.md`，但应用确实是我主要配置和查看的地方。
+我先在 **Personalization** 里写下想跨项目复用的规则，再开一个新会话核对 Codex 读到的个人指令。
 
 ### 2. 让个人文件保持简短而鲜明
 
