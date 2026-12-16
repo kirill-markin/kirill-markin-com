@@ -67,7 +67,7 @@ export default function MediaMentionCard({
           />
         </div>
 
-        <div className={styles.content}>
+        <div className={`${styles.content}${mention.darkContentPanel ? ` ${styles.darkContentPanel}` : ''}`}>
           <h3 className={styles.title}>{displayTitle}</h3>
           {mention.description && isLarge && (
             <div className={styles.description}>{mention.description}</div>
