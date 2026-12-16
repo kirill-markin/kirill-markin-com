@@ -70,9 +70,7 @@ export const servicesFractionalCTOData: ServiceFractionalCTOData = {
             ],
             soldOut: true,
             soldOutMainText: 'SOLD OUT',
-            soldOutAdditionalText: 'my wife said not more than 80 hours per week',
-            buttonText: 'Read My Staff Software Engineer CV',
-            buttonUrl: '/data/cv-kirill-markin-staff-software-engineer.pdf'
+            soldOutAdditionalText: 'my wife said not more than 80 hours per week'
         },
         {
             planId: 'custom',

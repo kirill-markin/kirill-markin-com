@@ -34,19 +34,6 @@ export const socialLinks: SocialLink[] = [
     }
   },
   {
-    name: "Staff Software Engineer CV",
-    url: "/data/cv-kirill-markin-staff-software-engineer.pdf",
-    username: "Staff SWE CV",
-    socialLogoUrlDefault: "/social/cv.svg",
-    socialLogoUrlHover: "/social/cv_hover.svg",
-    avatarContact: true,
-    footerBottom: true,
-    achievement: {
-      value: "12+",
-      label: "years"
-    }
-  },
-  {
     name: "YouTube",
     url: SOCIAL_URLS.youtube,
     username: "@kirill-markin",

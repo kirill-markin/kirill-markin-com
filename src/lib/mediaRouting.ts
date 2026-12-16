@@ -20,7 +20,10 @@ export const mediaHeaders = marketingMediaManifest.map((media) => ({
   source: media.publicPath,
   headers: [
     { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
-    ...(cvPaths.has(media.publicPath) ? [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }] : []),
+    ...(cvPaths.has(media.publicPath) ? [
+      { key: 'x-vercel-enable-rewrite-caching', value: '0' },
+      { key: 'X-Robots-Tag', value: 'noindex' },
+    ] : []),
   ],
 }));
 

@@ -61,7 +61,7 @@ test('Next Image thumbnails, services and avatars use immutable sources in src a
   assert.equal(resolveMediaUrl('https://example.com/photo.jpg'), 'https://example.com/photo.jpg');
 });
 
-test('CV URLs rewrite to Blob while all other media aliases redirect temporarily', () => {
+test('CV URLs rewrite to Blob with noindex while other media aliases redirect temporarily', () => {
   const cvPaths = [
     '/data/cv-kirill-markin-cto.pdf',
     '/data/cv-kirill-markin-staff-software-engineer.pdf',
@@ -82,7 +82,10 @@ test('CV URLs rewrite to Blob while all other media aliases redirect temporarily
       source: media.publicPath,
       headers: [
         { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
-        ...(isCv ? [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }] : []),
+        ...(isCv ? [
+          { key: 'x-vercel-enable-rewrite-caching', value: '0' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ] : []),
       ],
     });
   }

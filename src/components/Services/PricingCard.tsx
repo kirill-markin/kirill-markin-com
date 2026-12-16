@@ -59,23 +59,25 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, serviceType }) => {
                 </ul>
             </div>
 
-            <div className={styles.cardAction}>
-                <a
-                    href={plan.buttonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${styles.actionButton} ${plan.highlighted ? styles.highlightedButton : ''}`}
-                    onClick={() => {
-                        trackEvent('service_click', {
-                            service_type: serviceType,
-                            plan_id: plan.planId,
-                            target: 'cta_button'
-                        });
-                    }}
-                >
-                    {plan.buttonText}
-                </a>
-            </div>
+            {plan.buttonUrl && plan.buttonText && (
+                <div className={styles.cardAction}>
+                    <a
+                        href={plan.buttonUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${styles.actionButton} ${plan.highlighted ? styles.highlightedButton : ''}`}
+                        onClick={() => {
+                            trackEvent('service_click', {
+                                service_type: serviceType,
+                                plan_id: plan.planId,
+                                target: 'cta_button'
+                            });
+                        }}
+                    >
+                        {plan.buttonText}
+                    </a>
+                </div>
+            )}
         </div>
     );
 };
