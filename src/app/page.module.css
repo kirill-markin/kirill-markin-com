@@ -596,6 +596,42 @@ a.secondary {
   }
 }
 
+.mediaMention.leaderboard .thumbnailContainer {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.leaderboard .thumbnailContainer::after {
+  content: '';
+  position: absolute;
+  inset: 57.7% 5.6% 35.7%;
+  border: clamp(1px, 0.4vw, 3px) solid #f21b77;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media screen and (width > 768px) {
+  .mediaMention.leaderboard {
+    height: auto;
+    min-height: min-content;
+    align-self: stretch;
+  }
+
+  .leaderboard .mentionLink {
+    justify-content: space-between;
+  }
+
+  .mediaMention.leaderboard .content {
+    position: relative;
+    flex: none;
+    bottom: auto;
+    /* The space below the outline is 35.7% of the image height, or 20.1% of its width. */
+    margin-top: -19%;
+    margin-bottom: 1.25rem;
+  }
+}
+
 /* Add the animation keyframes */
 @keyframes clean-glitch-image {
   0% {

@@ -7,6 +7,8 @@ export interface MediaMention {
   type: string;
   language: string;
   thumbnailUrl?: string | null;
+  thumbnailAlt?: string;
+  thumbnailLayout?: 'leaderboard';
   websiteLogoUrl?: string | null;
   description?: string;
   achievementValue?: string | null;
@@ -18,6 +20,20 @@ export interface MediaMention {
 
 // Big cards (span 2 grid columns)
 export const bigMediaMentions: MediaMention[] = [
+  {
+    title: "Took #1 on EnterpriseRAG-Bench with Codos",
+    url: "https://www.codos.ai/blog/argus-company-brain",
+    publisher: "Codos",
+    date: "2026-12-03",
+    type: "Article",
+    language: "en",
+    thumbnailUrl: "/articles/codos-enterpriserag-bench.webp",
+    thumbnailAlt: "EnterpriseRAG-Bench leaderboard showing codos.ai in first place with an overall score of 98.36",
+    thumbnailLayout: "leaderboard",
+    websiteLogoUrl: "/logos/codos.svg",
+    achievementValue: "#1",
+    achievementLabel: "on the benchmark"
+  },
   {
     title: "My wife gave me Meta Ray-Ban glasses for my birthday — I\u00A0spent the next two days adding custom AI\u00A0tools to\u00A0them",
     url: "https://www.reddit.com/r/RaybanMeta/comments/1q4iw5u/my_wife_gave_me_meta_rayban_glasses_for_my/",
