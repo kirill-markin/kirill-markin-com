@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect, ReactNode, MouseEvent } from 'react';
+import { readSessionStorageItem, writeSessionStorageItem, removeSessionStorageItem } from '@/lib/sessionStorage';
 
 interface SecretModeContextType {
     isSecretModeUnlocked: boolean;
@@ -25,24 +26,23 @@ export function SecretModeProvider({ children }: SecretModeProviderProps) {
     const clickCountRef = useRef<number>(0);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    // Restore from sessionStorage on mount (client-side only)
     useEffect(() => {
-        const stored = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        const stored = readSessionStorageItem(SESSION_STORAGE_KEY);
         if (stored === 'true') {
             setIsSecretModeUnlocked(true);
         }
         setIsHydrated(true);
     }, []);
 
-    // Persist to sessionStorage; wait for restoration so the initial false state cannot erase a stored 'true'
+    // Wait for restoration so the initial false state cannot erase a stored 'true'.
     useEffect(() => {
         if (!isHydrated) {
             return;
         }
         if (isSecretModeUnlocked) {
-            sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
+            writeSessionStorageItem(SESSION_STORAGE_KEY, 'true');
         } else {
-            sessionStorage.removeItem(SESSION_STORAGE_KEY);
+            removeSessionStorageItem(SESSION_STORAGE_KEY);
         }
     }, [isSecretModeUnlocked, isHydrated]);
 

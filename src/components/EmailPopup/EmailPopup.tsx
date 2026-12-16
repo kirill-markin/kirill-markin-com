@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { getTranslation, SUPPORTED_LANGUAGES } from '@/lib/localization';
 import { trackEvent } from '@/lib/analytics';
+import { readSessionStorageItem, writeSessionStorageItem } from '@/lib/sessionStorage';
 import { useExitIntent } from '@/lib/useExitIntent';
 import {
     POPUP_DELAY,
@@ -61,8 +62,8 @@ export default function EmailPopup({ language }: EmailPopupProps) {
             return false;
         }
 
-        // Check if already shown in this session
-        if (sessionStorage.getItem(POPUP_SESSION_KEY)) {
+        const shownThisSession = readSessionStorageItem(POPUP_SESSION_KEY);
+        if (shownThisSession === undefined || shownThisSession) {
             return false;
         }
 
@@ -84,12 +85,11 @@ export default function EmailPopup({ language }: EmailPopupProps) {
         );
     }, []);
 
-    // Show popup logic
     const showPopup = useCallback(() => {
         if (!shouldShowPopup() || isVisible) return;
+        if (!writeSessionStorageItem(POPUP_SESSION_KEY, 'true')) return;
 
         setIsVisible(true);
-        sessionStorage.setItem(POPUP_SESSION_KEY, 'true');
         trackEvent('email_popup_shown');
     }, [isVisible, shouldShowPopup]);
 
