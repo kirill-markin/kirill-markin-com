@@ -4,6 +4,7 @@ export const personalInfo = {
         secondaryTitle: 'Ex-founder',
         additionalFactsTitle: 'Additional facts',
         additionalFactTemplates: {
+            employment: 'Member of Technical Staff at {links}',
             founder: 'Founder of {links}',
             sibling: 'Brother of {links}',
             alumni: 'Studied at {links}',
@@ -17,6 +18,7 @@ export const personalInfo = {
         secondaryTitle: 'Exfundador',
         additionalFactsTitle: 'Datos adicionales',
         additionalFactTemplates: {
+            employment: 'Miembro del equipo técnico de {links}',
             founder: 'Fundador de {links}',
             sibling: 'Hermano de {links}',
             alumni: 'Estudió en {links}',
@@ -30,6 +32,7 @@ export const personalInfo = {
         secondaryTitle: '前创始人',
         additionalFactsTitle: '更多信息',
         additionalFactTemplates: {
+            employment: '{links} 技术团队成员',
             founder: '{links} 创始人',
             sibling: '{links} 的兄弟',
             alumni: '曾就读于 {links}',
@@ -43,6 +46,7 @@ export const personalInfo = {
         secondaryTitle: 'مؤسس سابق',
         additionalFactsTitle: 'حقائق إضافية',
         additionalFactTemplates: {
+            employment: 'عضو الفريق التقني في {links}',
             founder: 'مؤسس {links}',
             sibling: 'شقيق {links}',
             alumni: 'درس في {links}',
@@ -56,6 +60,7 @@ export const personalInfo = {
         secondaryTitle: 'पूर्व संस्थापक',
         additionalFactsTitle: 'अतिरिक्त तथ्य',
         additionalFactTemplates: {
+            employment: '{links} में तकनीकी स्टाफ के सदस्य',
             founder: '{links} के संस्थापक',
             sibling: '{links} के भाई',
             alumni: '{links} में पढ़ाई की',

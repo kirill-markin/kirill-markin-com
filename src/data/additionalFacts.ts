@@ -13,6 +13,7 @@ export interface MembershipFactLink extends WebsiteFactLink {
 }
 
 export type AdditionalFact =
+  | { kind: 'employment'; links: WebsiteFactLink[] }
   | { kind: 'founder'; links: WebsiteFactLink[] }
   | { kind: 'sibling'; links: WebsiteFactLink[] }
   | { kind: 'alumni'; links: AdditionalFactLink[] }
@@ -22,6 +23,10 @@ export type AdditionalFact =
 export type AdditionalFactKind = AdditionalFact['kind'];
 
 export const additionalFacts: AdditionalFact[] = [
+  {
+    kind: 'employment',
+    links: [{ name: 'codos.ai', url: 'http://codos.ai/' }],
+  },
   {
     kind: 'founder',
     links: [{ name: 'Nibomo', url: 'https://nibomo.com/' }],
