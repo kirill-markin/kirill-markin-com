@@ -21,6 +21,7 @@ export default function MediaMentionCard({
   index
 }: MediaMentionCardProps) {
   const isVideo = mention.isVideo || mention.type.toLowerCase() === 'video';
+  const isLeaderboard = mention.thumbnailLayout === 'leaderboard';
 
   const handleClick = () => {
     trackEvent('media_mention_click', {
@@ -32,7 +33,7 @@ export default function MediaMentionCard({
 
   return (
     <article
-      className={`${styles.mediaMention} ${isLarge ? styles.wide : ''} ${isVideo ? styles.video : ''} ${isLarge ? styles.wideWithThumbnail : ''}`}
+      className={`${styles.mediaMention} ${isLarge ? styles.wide : ''} ${isVideo ? styles.video : ''} ${isLarge ? styles.wideWithThumbnail : ''} ${isLeaderboard ? styles.leaderboard : ''}`}
     >
       <a
         href={mention.url}
@@ -55,10 +56,12 @@ export default function MediaMentionCard({
           <Image
             className={styles.thumbnail}
             src={mention.thumbnailUrl || PLACEHOLDER_IMAGE}
-            alt={displayTitle}
+            alt={mention.thumbnailAlt ?? displayTitle}
             width={640}
             height={360}
-            sizes="(max-width: 640px) 320px, (max-width: 1200px) 640px, 640px"
+            sizes={isLeaderboard
+              ? '(max-width: 768px) calc(100vw - 22px), (max-width: 992px) calc(75vw - 42px), (max-width: 1200px) calc(50vw - 35px), (max-width: 1470px) calc(37.5vw - 32px), 520px'
+              : '(max-width: 640px) 320px, (max-width: 1200px) 640px, 640px'}
             quality={75}
             priority={index < 4}
           />

@@ -172,6 +172,21 @@
     "bytes": 638533
   },
   {
+    "publicPath": "/articles/codos-enterpriserag-bench.webp",
+    "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/1c3e30a3d839b02c2a4512271fe35399078d903b90721ff1a4faa9078d18cf4f.webp",
+    "width": 2400,
+    "height": 1350,
+    "sha256": "1c3e30a3d839b02c2a4512271fe35399078d903b90721ff1a4faa9078d18cf4f",
+    "bytes": 103956,
+    "original": {
+      "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/89ea71acf32ae0589d6f4acd2a03ba26e87ece9aa54523375313053081704ec2.jpg",
+      "width": 2400,
+      "height": 1350,
+      "sha256": "89ea71acf32ae0589d6f4acd2a03ba26e87ece9aa54523375313053081704ec2",
+      "bytes": 222527
+    }
+  },
+  {
     "publicPath": "/articles/content-distribution-strategy.webp",
     "url": "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/54abb315c1c23f6e4671951ab61afd77d706e0124804b18b246cf2adfa9b9050.webp",
     "width": 520,
