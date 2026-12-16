@@ -33,7 +33,7 @@ export default function MediaMentionCard({
 
   return (
     <article
-      className={`${styles.mediaMention} ${isLarge ? styles.wide : ''} ${isVideo ? styles.video : ''} ${isLarge ? styles.wideWithThumbnail : ''} ${isLeaderboard ? styles.leaderboard : ''}`}
+      className={`${styles.mediaMention} ${isLarge ? styles.wide : ''} ${isVideo ? styles.video : ''} ${isLarge ? styles.wideWithThumbnail : ''} ${isLeaderboard ? styles.leaderboard : ''} ${mention.wideContentPanel ? styles.wideContentPanel : ''}`}
     >
       <a
         href={mention.url}
