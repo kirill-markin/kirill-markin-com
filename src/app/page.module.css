@@ -612,23 +612,40 @@ a.secondary {
 }
 
 @media screen and (width > 768px) {
+  .wide.wideContentPanel .content {
+    width: calc(100% - 2.5rem);
+  }
+
   .mediaMention.leaderboard {
+    aspect-ratio: auto;
     height: auto;
-    min-height: min-content;
-    align-self: stretch;
   }
 
   .leaderboard .mentionLink {
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex-grow: 1;
+    height: auto;
+  }
+
+  .leaderboard .thumbnailContainer,
+  .leaderboard .content {
+    grid-area: 1 / 1;
+  }
+
+  .leaderboard .thumbnailContainer {
+    align-self: start;
   }
 
   .mediaMention.leaderboard .content {
     position: relative;
-    flex: none;
+    align-self: end;
     bottom: auto;
-    /* The space below the outline is 35.7% of the image height, or 20.1% of its width. */
-    margin-top: -19%;
+    left: auto;
+    /* The pink outline ends at 64.3% of the 16:9 image height, about 36.2% of its width. */
+    margin-top: 37.25%;
     margin-bottom: 1.25rem;
+    margin-inline-start: 1.25rem;
   }
 }
 

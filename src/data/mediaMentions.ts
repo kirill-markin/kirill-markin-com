@@ -9,6 +9,7 @@ export interface MediaMention {
   thumbnailUrl?: string | null;
   thumbnailAlt?: string;
   thumbnailLayout?: 'leaderboard';
+  wideContentPanel?: boolean;
   websiteLogoUrl?: string | null;
   description?: string;
   achievementValue?: string | null;
@@ -30,6 +31,7 @@ export const bigMediaMentions: MediaMention[] = [
     thumbnailUrl: "/articles/codos-enterpriserag-bench.webp",
     thumbnailAlt: "EnterpriseRAG-Bench leaderboard showing codos.ai in first place with an overall score of 98.36",
     thumbnailLayout: "leaderboard",
+    wideContentPanel: true,
     websiteLogoUrl: "/logos/codos.svg",
     achievementValue: "#1",
     achievementLabel: "on the benchmark"
