@@ -1,26 +1,24 @@
 ---
-title: "My Mac Froze but the Cursor Still Moved. Were AirPods Involved?"
+title: "MacBook Screen Frozen but Cursor Moves? What Helped"
 date: 2026-11-10
-lastmod: 2026-12-17
-description: "Turning off Bluetooth helped when my Mac froze in November. The freezes returned with Bluetooth off in December, when WindowServer showed CPU spikes."
+lastmod: 2026-12-18
+description: "MacBook screen frozen but the mouse still moves? I tested AirPods and Bluetooth, checked WindowServer logs, and found that restarting brought temporary relief."
 tags: [macos, bluetooth, debugging]
 publish: true
 thumbnailUrl: "https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/32406863e1d52a2cd0d18f27445bb3ff38f53354832b236b06fc4b5aa8cf8b58.webp"
 language: "en"
-keywords: [Mac freezes but cursor still moves, AirPods Mac freezing, WindowServer render timeout]
+keywords: [MacBook screen frozen but cursor moves, AirPods Mac freezing, WindowServer render timeout, WindowServer high CPU, HDR display preset]
 ---
 
-# My Mac Froze but the Cursor Still Moved. Were AirPods Involved?
+# MacBook Screen Frozen but Cursor Moves? What Helped
 
-App animations on my MacBook Pro kept freezing for several seconds at a time. The cursor still moved across the built-in screen. It happened in multiple apps, even after I disconnected Screen Sharing and switched the display to 60 Hz. When I turned off Bluetooth, the visible freezes stopped. I didn't have to restart.
-
-My AirPods Pro were sitting on the table, out of their case. I put them away and turned Bluetooth back on. The Mac felt normal again. Since I changed both things, I still don't know what putting the AirPods away would have done on its own.
-
-In December, the freezes returned and continued with Bluetooth off. I've added what I found in the December update below.
+App animations on my MacBook Pro froze for several seconds at a time while the cursor kept moving. Turning off Bluetooth briefly helped in November. The stalls came back in December and continued with Bluetooth off. Restarting brought immediate, temporary relief. The original XDR display preset was still active when the stalls stopped.
 
 ![A hand closes an earbud case beside three identical animation frames and a red paper cursor](https://hjg7utvb61vbii2b.public.blob.vercel-storage.com/marketing/32406863e1d52a2cd0d18f27445bb3ff38f53354832b236b06fc4b5aa8cf8b58.webp)
 
-## Try putting the AirPods away with Bluetooth still on
+## Test AirPods and Bluetooth one at a time
+
+In November, my AirPods Pro were sitting on the table, out of their case. I put them away and turned Bluetooth back on. The Mac felt normal again without a restart. Since I changed both things, I still don't know what putting the AirPods away would have done on its own.
 
 If the cursor still moves while your apps freeze and your AirPods are out of their case, try changing one thing at a time.
 
@@ -32,9 +30,9 @@ A quiet minute is a clue. If the freezes return, repeat the comparison while the
 
 If the freezes repeatedly coincide with your AirPods switching to the Mac, you can try disabling automatic switching as a separate test. I haven't tried that for these freezes. [Apple's AirPods switching instructions](https://support.apple.com/en-ie/104988)
 
-## What the WindowServer logs showed
+## WindowServer render timeouts in November
 
-This happened on November 10, 2026, on an M5 Pro MacBook Pro running macOS 27.2 (build 26B123). Codex compared the changes I made with messages from WindowServer, the macOS process that puts app windows on screen. The recurring message was `synchronize timed out`.
+On November 10, 2026, animations stalled in several apps on my M5 Pro MacBook Pro running macOS 27.2 (build 26B123). The cursor kept moving across the built-in screen. Codex compared the changes I made with messages from WindowServer, the macOS process that puts app windows on screen. The recurring message was `synchronize timed out`.
 
 | Local time | What changed | What the log showed |
 | --- | --- | --- |
@@ -50,7 +48,7 @@ While Bluetooth was on, a Bluetooth audio service called `audioaccessoryd` was r
 
 There's an older firsthand report of a MacBook Pro lagging when its owner opened an AirPods case. In that case the cursor slowed down too. [AirPods turn my Mac laggy](https://apple.stackexchange.com/questions/458088/airpods-turn-my-mac-laggy)
 
-## Check your own freeze times in Terminal
+### Check your own freeze times in Terminal
 
 Use the time of a visible freeze to look for the same WindowServer message. Replace the example times with your own before-and-after windows of equal length and run the command once for each. It reads logs without changing settings.
 
@@ -62,12 +60,28 @@ Use the time of a visible freeze to look for the same WindowServer message. Repl
 
 If lines cluster around the times you wrote down, compare those bursts across the two windows. If the freezes keep happening without matching lines, use the visible stalls to judge your test.
 
-## December 2026 update: the freezes came back
+## WindowServer CPU spikes during the December freezes
 
-This time, even the cursor sometimes stopped. The stalls continued with Bluetooth off, after I logged out of the other macOS session, and after I quit several apps. I tried forgetting the AirPods and disabling the system pairing service. The service came back after reboot.
+This time, even the cursor sometimes stopped. The stalls continued with Bluetooth off, after I logged out of the other macOS session, and after I quit several apps. I tried forgetting the AirPods alongside other changes, so I couldn't tell what effect it had. I also disabled the system pairing service. It came back after reboot. I still don't know whether the AirPods or the pairing service contributed to the stalls.
 
-In three captures taken during CPU spikes, nearly every WindowServer main-thread sample showed it handling changes in how brightly the display could show HDR highlights. Its logs also showed repeated buffer clearing across roughly 2,000 connections. I saw the same system audio-accessory service restart repeatedly in an inactive session. Some connections associated with those restarts lingered in one capture. A later test showed none of them stuck. I still don't know whether AirPods played a role in the December stalls.
+In each of the three captures I took during a WindowServer CPU spike, at least 97% of its main-thread samples showed it handling notifications about changes in Extended Dynamic Range (EDR) headroom, the extra brightness available for HDR highlights. WindowServer also logged hundreds of buffer clears around those spikes. I suspect this work kept WindowServer too busy to render smoothly.
 
-Restarting brought the large bursts down immediately. A few minutes later, I switched to **Apple Display (P3-500 nits)** to see whether limiting peak brightness would make the freezes less likely. The logs still showed some render timeouts afterward. I still don't know whether the new preset helps over several days of normal use or what caused most of those connections to linger. [Apple's guide to display presets](https://support.apple.com/en-gb/108321)
+## What restarting changed
+
+I counted distinct WindowServer connection IDs in three roughly five-minute windows of buffer-clear log messages.
+
+| Log window | Display preset | Distinct connection IDs in buffer-clear messages |
+| --- | --- | ---: |
+| Before restart | Original XDR preset | 2,033 |
+| After restart, before switching presets | Original XDR preset | 23 |
+| After switching presets | Apple Display (P3-500 nits) | 24 |
+
+I'd need to track the connections themselves to tell how many were live, whether any were stuck, or whether there was a leak. Restarting gave me a fresh WindowServer instance and fresh client connections. That likely left WindowServer with less connection state to manage. I still don't know what triggered the stalls.
+
+## Testing the Apple Display (P3-500 nits) preset
+
+About five minutes after restarting, I switched from the original HDR-capable XDR preset to **Apple Display (P3-500 nits)** to limit peak brightness and see if the freezes became less frequent. The logs still showed headroom changes and render timeouts with P3-500 active. [Apple's guide to display presets](https://support.apple.com/en-gb/108321)
+
+Over the next roughly 19.5 hours of logs, I saw no similar surge in logged connection IDs. Only five IDs appeared in buffer-clear messages for the first time that morning. My XDR comparison used much shorter windows. If the stalls come back, I'd try switching presets while they're happening, before restarting, to see whether the switch itself helps.
 
 *I experienced the freezes and made the changes above. Codex helped analyze the macOS logs, research related reports, and write this article.*
