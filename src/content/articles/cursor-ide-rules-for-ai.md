@@ -1,8 +1,8 @@
 ---
-title: "Cursor IDE Rules for AI: Guidelines for Specialized AI Assistant"
+title: "How to Set Up and Test Cursor Project Rules in Grok Build"
 date: 2025-04-19
-lastmod: 2026-05-20
-description: "My battle-tested Cursor IDE rules that enhance AI coding with tailored style, error handling, and workflow patterns for consistent, quality results."
+lastmod: 2026-12-19
+description: "Create and test a Cursor project rule in Grok Build using a real file pattern. See how .mdc rules attach in the Agents Window and where to set User Rules."
 tags: [productivity, cursor-ide, ai, llm]
 publish: true
 thumbnailUrl: "/articles/cursor-ide-rules-for-ai.webp"
@@ -18,23 +18,39 @@ translations:
     slug: "qawaid-cursor-ide-lilthakaa-alistinaei-tahseen-barmaja"
 ---
 
-# Cursor IDE Rules for AI: Guidelines for Specialized AI Assistant
+# How to Set Up and Test Cursor Project Rules in Grok Build
 
-Cursor IDE implements three levels of cursor rules:
+Cursor is now the Grok Build desktop app. In its Agents Window, you can give Agent instructions for a whole project or for files that match a pattern. [Grok Build announcement](https://grok.com/news/cursor-is-now-grok-build)
 
-1. Rules for AI in Cursor IDE settings - base cursor rules that apply globally to all projects
-2. `.cursor/index.mdc` file with Rule Type "Always" - repository-specific cursor project rules (replaces legacy `.cursorrules` approach)
-3. `.cursor/rules/*.mdc` files - dynamic cursor project rules that only activate when AI tackles tasks relevant to their description
+## Try your first file-scoped project rule
 
-I'm sharing my base-level cursor project rules here - the global settings I use in Cursor IDE. These rules form the foundation for all my development work. When combined with repository-level and dynamic rules, they create a powerful system that maintains code quality while keeping my development practices consistent.
+Open a scratch project in Grok Build. At the project root, create `.cursor/rules/tests.mdc` with these contents.
 
-> **Prefer Video Tutorial?** I've created a comprehensive video walkthrough of this entire cursor rules system. [Watch Ultimate Cursor AI IDE Rules Guide: All 5 Levels and .cursorrules (2025)](https://www.youtube.com/watch?v=gw8otRr2zpw) to see these techniques implemented step-by-step.
+```markdown
+---
+globs: tests/*.test.ts
+alwaysApply: false
+---
+
+Start your reply with TEST-RULE-LOADED on its own line.
+```
+
+In the same project, create `tests/add.test.ts` with the line `// Tests for add go here.` and `src/add.ts` with the line `export const add = (a: number, b: number) => a + b;`. The first path matches the glob and the second falls outside it.
+
+In two fresh Agents Window chats, use the prompt “Summarize the attached file in one sentence. Reply in chat only.” In each chat, type `@` and select just the file named below. Keep the marker out of both prompts. [How to attach files](https://docs.grok.com/build/agents-window/help/customization/context)
+
+1. Attach `tests/add.test.ts`. Grok Build should attach the rule, and the reply should start with `TEST-RULE-LOADED`.
+2. Attach `src/add.ts`. The rule should stay out of context, and you should get a plain summary without the marker.
+
+If the replies differ from what you expect, look for `tests.mdc` under your project in **Customize → Rules** and confirm its type is **Apply to Specific Files**. Check the saved glob and the chat's file attachment, then retry in a fresh chat. The Rules list confirms Grok Build found the file. The marker is evidence that Agent followed the rule, and a missing marker alone can't tell you whether it loaded. [Official rules reference](https://docs.grok.com/build/agents-window/rules)
+
+> The [2025 Cursor walkthrough](https://www.youtube.com/watch?v=gw8otRr2zpw) shows the earlier interface and legacy rule files.
 
 [![Cursor IDE Rules configuration and implementation in action](/articles/cursor-ide-rules-tutorial.webp)](https://www.youtube.com/watch?v=gw8otRr2zpw)
 
-## How to Configure Cursor Rules for Optimal AI Coding Performance
+## Set up global User Rules
 
-Cursor -> Settings -> Cursor Settings -> Rules for AI:
+In the Agents Window sidebar, open **Customize → Rules** and add your preferences under **User Rules**. They apply across projects and sync with your Grok Build account. Here's the global template I shared for Cursor. [Grok Build setup guide](https://docs.grok.com/build/agents-window/help/customization/rules#how-do-i-set-up-user-rules)
 
 ```markdown
 # Global Rules
@@ -109,66 +125,56 @@ Cursor -> Settings -> Cursor Settings -> Rules for AI:
 
 ![Cursor IDE global rules configuration in Settings panel](/articles/cursor-ide-rules-global.webp)
 
+*User preferences in the earlier Cursor interface.*
+
 ## Maximizing Efficiency with Multi-Level Cursor Project Rules Strategy
 
-When working with Cursor IDE's AI features, I've found it's crucial to optimize cursor project rules across all three levels. The key insight? Minimize the number of tokens (symbols) sent to the language model in each dialog. Fewer tokens for context means more capacity for generating quality responses.
-
-For more information on how cursor project rules work in Cursor, check out the [official Cursor documentation on Rules for AI](https://docs.cursor.com/context/rules).
+This workflow uses global User Rules, project-wide rules and project rules that load conditionally. Scoping a rule keeps it out of chats that don't need the extra instructions. Grok Build also supports plain Markdown instructions in `AGENTS.md` and Team Rules on Team and Enterprise plans. [Official rules reference](https://docs.grok.com/build/agents-window/rules)
 
 ### 3-Step Implementation Flow for Cursor Project Rules
 
 1. **Start with IDE-Level Settings Only**  
-   I begin with global Cursor IDE settings to establish baseline preferences. This lets me experiment with different rule formulations without cluttering my repositories. I reserve this level for truly universal cursor project rules that apply to all my coding work.
+   I begin with User Rules to establish baseline preferences. This lets me experiment with different rule formulations without cluttering my repositories. I reserve this level for guidelines that apply to all my coding work.
 
 2. **Move Project-Specific Project Rules to Repository Level**  
-   When I spot patterns specific to a particular codebase or want to share my AI guidance with teammates, I move these cursor project rules to a `.cursor/index.mdc` file with Rule Type "Always". This creates a shared understanding while keeping my global settings lean. (Note: the legacy `.cursorrules` file still works but is no longer recommended.)
+   When I spot patterns specific to a particular codebase or want to share guidance with teammates, I move those instructions into a project rule. Use a file like `.cursor/rules/project.mdc` with **Always Apply** for conventions that belong in every chat in the project.
 
 3. **Split into Context-Aware Project Rules When Necessary**  
-   If my `.cursorrules` file gets bloated, I split it into `.cursor/*.mdc` files. This reduces token usage by only activating relevant cursor project rules when needed. It's like giving the language model more mental space to think about my specific task rather than remembering a bunch of irrelevant guidelines.
+   Split specialized instructions into focused `.mdc` files in `.cursor/rules/`. Choose a file pattern, a description for Agent to consider, or manual attachment, depending on when the rule is needed.
 
 My goal is simple: in any conversation with the AI assistant, give it just enough context to be helpful without wasting its capacity on information it doesn't need right now.
 
-## Real-World Cursor Project Rules Examples from Production Repositories
+## Earlier Cursor rule examples from production repositories
 
-To show how I implement cursor project rules across different codebases, here are some real examples:
+These examples show what I put in Cursor rules across different codebases. The screenshots and older files reflect the setup at the time.
 
-### Repository-Level .cursor/index.mdc Files: Structure and Implementation
+### Repository-wide guidance
 
-My `.cursor/index.mdc` files with Rule Type "Always" work like a README.md specifically designed for AI assistants. They provide context about the project's purpose, architecture, and coding patterns. (Legacy `.cursorrules` files are still supported but not recommended for new projects.)
+The repository rules in these examples work like a README for an AI assistant. They cover the project's purpose, architecture and coding patterns.
 
 ![Repository-level .cursorrules file example](/articles/cursor-ide-rules-repo.webp)
 
-#### Production Repository Examples with Cursor Project Rules
+#### Examples using the legacy .cursorrules format
 
 1. **[repo-to-text](https://github.com/kirill-markin/repo-to-text/blob/main/.cursorrules)**: This utility for converting repositories to text includes rules explaining the project's purpose, architecture decisions, and code patterns to follow.
 
 2. **[chatgpt-telegram-bot-telegraf](https://github.com/kirill-markin/chatgpt-telegram-bot-telegraf/blob/main/.cursorrules)**: For this Telegram bot, the rules focus on the bot's architecture, API usage patterns, and conventions for handling messages and commands.
 
-### Cursor Project Rules Files: When and How to Use Them
+### Splitting rules by topic
 
-When repository-level rules get too extensive, I split them into context-specific `.cursor/*.mdc` files that only activate when relevant.
+When repository rules get too extensive, I split them by concern so each file can have its own activation mode.
 
 ![Context-specific rules in the Project Rules section](/articles/cursor-ide-rules-specific.webp)
 
-#### Task-Specific Rules Implementation Example
+#### Rules from my personal website
 
-A good example is my personal website repository:
-**[website-next-js/.cursor/rules/](https://github.com/kirill-markin/website-next-js/tree/main/.cursor/rules)**
-
-In this repo, I've created separate rule files for:
-- Content management workflows
-- Image optimization requirements
-- SEO best practices
-- Component architecture patterns
-- Deployment procedures
+In July 2025, my website's rules covered article translation, image optimization, sitemap dates, and submitting URLs to IndexNow. Each workflow had its own file. [Rules at the July 2025 revision](https://github.com/kirill-markin/kirill-markin-com/tree/2bfe0c558908073649809e9889d14b930dc31517/.cursor/rules)
 
 This approach keeps the AI focused and prevents overwhelming it with irrelevant information when I'm working on specific tasks.
 
-### Mid-Dialog Rule Inclusion: Limitations and Best Practices
+### Attaching a rule in chat
 
-An important limitation to be aware of: context-aware `.mdc` rules work best when applied at the start of a new dialog. If you're in the middle of an existing conversation with Cursor IDE and suddenly need to apply a specialized rule (like database querying guidelines), the AI may not automatically access that rule file. This happens because Cursor has already established the context for your conversation and doesn't always re-evaluate which rules to apply mid-dialog.
-
-In these situations, I explicitly mention the rule I need: "Please follow our database querying guidelines for this task." This prompts Cursor to look for and apply the relevant rule. For critical tasks that rely on specific guidelines, I find it's more effective to start a fresh dialog where Cursor will automatically detect and apply all relevant context-aware rules from the beginning.
+To apply a manual rule, select it with `@` in the chat, for example `@api-standards`. For a file-scoped rule, use `@` to attach the relevant file so Agent has it in context.
 
 ## Evolution of Cursor Project Rules: From Global Settings to Context-Aware Systems
 
@@ -180,15 +186,15 @@ I started by dumping everything into Cursor IDE settings. Simple but effective a
 
 ### Phase 2: Repository-Specific Cursor Project Rules for Project Standards
 
-As my global settings bloated with project-irrelevant information, I shifted to using repository-level rules. Initially, this meant `.cursorrules` files in repository roots (now legacy). This became my primary approach, letting me customize cursor project rules for each project while maintaining consistent standards. Today, the recommended approach is `.cursor/index.mdc` files with Rule Type "Always".
+As my global settings bloated with project-irrelevant information, I shifted to using repository-level rules. Initially, this meant `.cursorrules` files in repository roots (now legacy). This became my primary approach, letting me customize rules for each project while maintaining consistent standards.
 
 ### Phase 3: Dynamic Context-Aware Cursor Project Rules for Specialized Tasks
 
-When Cursor IDE introduced `.cursor/*.mdc` dynamic rules, I restructured everything. These context-aware cursor project rules only activate when the AI is doing relevant tasks. This let me:
+When Cursor introduced scoped project rules, I restructured everything. This let me:
 
 - Keep global settings minimal and broadly applicable
-- Use `.cursor/index.mdc` with Rule Type "Always" for project-wide standards (replacing legacy `.cursorrules`)
-- Create focused `.cursor/*.mdc` files for specialized tasks
+- Keep project-wide standards in an always-applied rule
+- Create focused rules for specialized tasks
 
 This layered approach gives just-in-time guidance to the AI based on what I'm currently working on, cutting through noise and improving the relevance of its assistance.
 
@@ -196,19 +202,15 @@ The evolution reflects my growing understanding of how to effectively collaborat
 
 ## Complete Comparison of Cursor Project Rules Levels: Global vs Repository vs Context-Aware
 
-Here's a quick comparison of the three levels of cursor project rules in Cursor IDE:
-
-| Feature | Global IDE Settings | Repository Rules (.cursor/index.mdc "Always") | Context-Aware Rules (.cursor/*.mdc) |
+| Feature | User Rules | Always-applied Project Rules | Conditional Project Rules |
 |---------|--------------------|-----------------------------|----------------------------------|
 | **Scope** | All projects | Specific repository | Specific tasks or contexts |
-| **Visibility** | Only you (local settings) | Entire team via repository | Entire team via repository |
+| **Visibility** | Your account | Entire team via repository | Entire team via repository |
 | **Persistence** | Stays across projects | Tied to the repository | Tied to the repository |
-| **Activation** | Always active | Always active for repository | Only when relevant to current task |
+| **Activation** | Across projects in Agent chats | Every chat in the project | File pattern, Agent selection or manual mention |
 | **Best for** | Universal cursor project rules | Project architecture patterns | Specialized domain knowledge |
-| **Token efficiency** | Low (always present) | Medium (always present for project) | High (only loads when needed) |
-| **Setup location** | Cursor settings UI | .cursor/index.mdc file | .cursor/rules/ directory |
-| **Portability** | Requires manual setup on each device | Automatic with repository clone | Automatic with repository clone |
-| **Legacy support** | N/A | .cursorrules still works (legacy) | N/A |
+| **Setup location** | **Customize → Rules** | `.mdc` in `.cursor/rules/` | `.mdc` in `.cursor/rules/` |
+| **Portability** | Syncs with your account | Travels with the repository when committed | Travels with the repository when committed |
 
 This multi-level approach lets you optimize token usage while maintaining consistent guidance across different scenarios.
 
@@ -216,40 +218,26 @@ This multi-level approach lets you optimize token usage while maintaining consis
 
 Now that I've shared the theory behind my approach to cursor project rules, let's dive into how you can implement a similar system for your own development work.
 
-### Setting Up Global Cursor Project Rules for AI Assistance
+### Create a project-wide rule for your team
 
-To set up your own global cursor project rules in Cursor IDE:
+1. Create `.cursor/rules/project.mdc` in your repository.
+2. Set `alwaysApply: true` in the frontmatter, or choose **Always Apply** in the rule's type dropdown.
+3. Start with a brief project overview.
+4. Document architecture patterns that the AI should understand.
+5. Include specific code conventions for this project.
+6. Commit the rule file so teammates get it with the repository.
 
-1. Open Cursor IDE and go to Settings (right top corner button)
-2. Navigate to Cursor Settings > Rules for AI
-3. Add your core guidelines in the formatted structure you saw above
-4. Keep global cursor project rules focused on universal coding standards that apply across all projects
-5. Test with simple prompts to see how the AI responds to your instructions
-
-#### Managing Local Cursor IDE Settings Efficiently
-
-The key is striking a balance - too few rules and the AI won't understand your preferences; too many and you'll waste tokens on irrelevant context.
-
-It's important to note that these settings are stored locally in your Cursor IDE installation. Your colleagues won't see these settings unless they configure them on their own machines. Also, if you use Cursor IDE on multiple computers (like separate personal and work accounts), you'll need to set them up manually on each installation.
-
-### Creating Repository-Level .cursor/index.mdc Files for Project Teams
-
-For project-level configuration:
-
-1. Create a `.cursor/index.mdc` file in your repository
-2. Set Rule Type to "Always" in the Cursor interface (or manually specify in the file)
-3. Start with a brief project overview (what the project does, tech stack, etc.)
-4. Document architecture patterns that the AI should understand
-5. Include specific code conventions for this project
-6. Keep the file under 100 lines for optimal token usage
-
-Note: Legacy `.cursorrules` files still work but are no longer the recommended approach.
+The root `.cursorrules` file is a legacy always-on format. To migrate, move its instructions into this always-applied rule, then remove the legacy file. If you have `.cursor/index.mdc` or other loose `.mdc` files directly under `.cursor/`, move them into `.cursor/rules/` and check their frontmatter. [Migration guide](https://docs.grok.com/build/agents-window/help/customization/rules#how-do-i-migrate-from-cursorrules)
 
 #### Cursor Project Rules Template repository-level
 
 Here's a minimal template to get started:
 
 ```markdown
+---
+alwaysApply: true
+---
+
 # Project: [Project Name]
 
 ## Overview
@@ -264,35 +252,32 @@ Here's a minimal template to get started:
 - [Project-specific style guidelines]
 ```
 
-### Building Context-Aware .mdc Rule Files for Specialized Tasks
+### Choose when a project rule applies
 
-For more advanced configuration:
+Put each focused rule in its own `.mdc` file under `.cursor/rules/`. The Agents Window ignores plain `.md` files in this directory. The type dropdown sets the frontmatter fields that control how the rule loads.
 
-1. Create a `.cursor/rules/` directory in your repository
-2. Add specific `.mdc` files for different contexts
-3. Name files descriptively based on their purpose
-4. Keep each file focused on one specific concern
-5. Include a brief description at the top of each file to help the AI understand when to apply these rules
+| Rule type | Frontmatter | When it loads |
+|---|---|---|
+| **Always Apply** | `alwaysApply: true` | Every chat in the project. Agent ignores `globs` and `description`. |
+| **Apply to Specific Files** | `alwaysApply: false` and `globs` | A file in the chat context matches the glob. |
+| **Apply Intelligently** | `alwaysApply: false` and `description`, with `globs` omitted | Agent uses the description to decide whether to load the rule. |
+| **Apply Manually** | `alwaysApply: false`, with `globs` and `description` omitted | You select the rule with `@` in the chat. |
 
-#### Creating Rules: Manual vs Cursor IDE Interface Methods
+#### Create a file from Grok Build
 
-You can create these files manually, or use the Cursor IDE interface:
-1. Go to Settings > Rules
-2. Click "Add Rule"
-3. Enter a name and description for your rule
-4. Add your custom rule content
-5. Save the rule, and Cursor will create the appropriate `.mdc` file in your repository
-
-Both approaches work equally well - manual file creation gives you more control over the file structure, while the Cursor interface offers a more guided experience.
+Open **Customize → Rules** in the Agents Window sidebar and click **New** next to your project. Name the rule, choose its type, add your instructions and save. You can also use `/create-rule` in chat to ask Agent to generate the file. Both routes put the file in `.cursor/rules/`. [Official rules reference](https://docs.grok.com/build/agents-window/rules#creating-a-rule)
 
 #### Example Cursor Rule File for React Development
 
-For example, a React component rule file might look like:
+Save this example as `.cursor/rules/react-components.mdc` to apply it when a matching component file is in context.
 
 ```markdown
-# React Component Guidelines
+---
+globs: src/components/**/*.tsx
+alwaysApply: false
+---
 
-These rules apply when working with React components in this project.
+# React Component Guidelines
 
 ## Component Structure
 - Functional components with TypeScript interfaces for props
@@ -324,7 +309,7 @@ This translates to fewer review comments and less time spent on style fixes. One
 
 When working with teams, cursor project rules create a shared understanding:
 
-- New team members quickly understand expectations through the `.cursorrules` file
+- New team members can read the team's expectations in `.cursor/rules/`
 - Cross-functional collaboration improves as both engineers and non-engineers can reference the same rules
 - Knowledge sharing happens automatically as the AI applies best practices consistently
 
@@ -370,7 +355,7 @@ I've found specialized cursor project rules files particularly effective for the
 - State normalization guidelines
 - Side-effect handling patterns
 
-By splitting these concerns, each file stays focused and only activates when relevant to your current task.
+By splitting these concerns into separate files under `.cursor/rules/`, you can choose when each rule applies.
 
 ### Optimizing AI Token Usage in Cursor Project Rules
 
@@ -392,7 +377,7 @@ When your cursor project rules aren't producing the expected results:
 2. **Too generic**: Make cursor project rules more specific with concrete examples
 3. **Too specific**: Overly narrow rules might not generalize to similar scenarios
 4. **Token limitations**: If cursor project rules are being truncated, prioritize and simplify
-5. **Missing context**: The AI might need additional file context to apply rules correctly
+5. **Missing context**: For a file-scoped rule, use `@` to attach a file that matches its `globs` pattern
 6. **Rule overload**: When too many cursor project rules appear in the same dialog, the model struggles to remember and follow all of them simultaneously - prioritize the most important ones
 
 I've found that reviewing the generated code against my cursor project rules and iteratively refining them leads to continuous improvement in AI assistance quality.
@@ -405,8 +390,6 @@ While Cursor has a particularly well-designed system for rules, other AI coding 
 - JetBrains AI Assistant has project-level snippets and templates
 - VS Code with various AI extensions supports workspace settings and customization files
 
-Note: Cursor's evolution from `.cursorrules` (legacy) to `.cursor/index.mdc` with Rule Type "Always" shows how these systems continue to improve for better flexibility and organization.
-
 ### The Token Economy: Maximizing AI Performance Across All Tools
 
 What unites all these approaches is a fundamental principle: **minimizing token usage is essential for optimal results**. Regardless of which AI coding assistant you use, providing just enough context without overwhelming the model is the key to success.
@@ -416,24 +399,15 @@ The token economy works the same way across all LLM-powered tools:
 2. Tokens used for instructions reduce the available context for code understanding
 3. Extremely verbose guidance leads to diminishing returns
 
-So whether you're using Cursor's three-tier rule system or another tool's configuration options, always aim to be precise and concise. Focus your guidance on the specific patterns and preferences that matter most, and let the AI handle the rest.
+So whether you're using Grok Build or another tool's configuration options, focus your guidance on the specific patterns and preferences that matter most.
 
 The real advantage isn't in which tool provides the most customization options, but in how thoughtfully you use the available options to communicate your expectations without wasting tokens on unnecessary verbosity.
 
-## Video Tutorial: Watch the Complete Cursor IDE Rules Implementation
+## The original Cursor video walkthrough
 
-If you prefer learning visually, I've created a comprehensive video tutorial that demonstrates the complete implementation of this three-tier cursor rules system:
+This 2025 walkthrough shows how I organized rules in the earlier Cursor interface, including examples in the legacy `.cursorrules` format.
 
 [![Ultimate Cursor AI IDE Rules Guide: All 5 Levels and .cursorrules (2025)](/articles/cursor-ide-rules-video-tutorial.webp)](https://www.youtube.com/watch?v=gw8otRr2zpw)
-
-The video walks through:
-- Setting up global cursor rules in Cursor IDE settings
-- Creating repository-specific `.cursorrules` files with real examples
-- Implementing context-aware `.cursor/*.mdc` files for specialized tasks
-- Demonstrating how each level works together to optimize AI assistance
-- Troubleshooting common issues and optimizing token usage
-
-You'll see the entire workflow in action, from initial setup to advanced multi-level configurations that transform how you collaborate with AI assistants.
 
 If you want the companion articles for other coding agents, they live here:
 
