@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 规则：用全局 CLAUDE.md 指令让 AI 在不同仓库保持一致编码习惯与边界"
 date: 2026-03-21
-lastmod: 2026-05-20
+lastmod: 2026-12-27
 description: "我把默认规则写进 `~/.claude/CLAUDE.md`，把个人偏好和项目规则分开管理，让 Claude Code 在不同仓库里都沿用同一套编码习惯、改动边界和协作方式，不必在每次新对话里重复解释严格类型、不要乱加兜底逻辑、尽量保持小改动，以及别因为一时兴起就重写半个文件这些基础要求。"
 tags: [productivity, claude-code, ai, llm]
 publish: true
@@ -31,7 +31,7 @@ translations:
 
 ## 我的 Claude Code 全局指令放在哪里
 
-Anthropic 的 [Claude Code 文档](https://docs.anthropic.com/en/docs/claude-code/overview)把这套东西分成几层。`~/.claude/CLAUDE.md` 是用户级文件，`./CLAUDE.md` 或 `./.claude/CLAUDE.md` 是项目共享层，`CLAUDE.local.md` 则用来放你自己的项目备注，也就是那些不该进 git 的内容。
+Claude Code 会从几个位置加载指令。`~/.claude/CLAUDE.md` 是用户级文件，`./CLAUDE.md` 或 `./.claude/CLAUDE.md` 是项目共享层，`CLAUDE.local.md` 则用来放你自己的项目备注，也就是那些不该进 git 的内容。
 
 这几乎就是我想要的结构：
 
@@ -44,6 +44,25 @@ Anthropic 的 [Claude Code 文档](https://docs.anthropic.com/en/docs/claude-cod
 下面是我现在在 Claude Code 里用的版本：
 
 ![Claude Code 的全局 CLAUDE.md 指令，用来固定 AI 的编码规则](/articles/claude-code-global-rules-terminal.jpg)
+
+### 用两份最简 CLAUDE.md 验证加载
+
+把适用于各个仓库的偏好写进 `~/.claude/CLAUDE.md`。
+
+```markdown
+- 每次只做完成当前任务所需的改动。
+- 只报告实际运行过的检查。
+```
+
+以一个用 `npm test` 跑测试的 Node.js 项目为例，把项目规则写进仓库根目录的 `CLAUDE.md`。
+
+```markdown
+- 修改 `server/` 下的代码后，在仓库根目录运行 `npm test`。
+```
+
+在仓库根目录运行 `claude`，开启一个新会话。在会话里输入 `/context all`，确认 **Memory files** 列表里同时有 `~/.claude/CLAUDE.md` 和仓库根目录下的 `CLAUDE.md`。参阅 [Anthropic 的 Claude Code 记忆文档](https://code.claude.com/docs/zh-CN/memory)。
+
+如果少了一个文件，检查文件名、保存路径，以及启动 `claude` 时所在的目录。修正后，开启一个新会话再检查一遍。
 
 ## 我真正使用的 Claude Code 规则
 
