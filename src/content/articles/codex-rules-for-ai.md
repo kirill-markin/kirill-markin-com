@@ -1,9 +1,9 @@
 ---
-title: "Codex Rules: Global Instructions, AGENTS.md, and Mac App"
+title: "Codex Custom Instructions: Global and Repository AGENTS.md"
 date: 2026-03-08
-lastmod: 2026-12-12
+lastmod: 2027-01-02
 slug: "codex-rules-for-ai"
-description: "My Codex rules for AI: how I use Codex custom instructions, AGENTS.md, and the Mac app to keep the same coding patterns across different repos."
+description: "Set up Codex custom instructions on Mac and use the Codex CLI to verify which rules take precedence when global and repository AGENTS.md files differ."
 tags: [productivity, codex, openai, ai]
 publish: true
 thumbnailUrl: "/articles/codex-personalization-custom-instructions.jpg"
@@ -19,13 +19,9 @@ translations:
     slug: "qawaid-codex-lilthakaa-alistinaei"
 ---
 
-# Codex Rules: Global Instructions, AGENTS.md, and Mac App
+# Codex Custom Instructions: Global and Repository AGENTS.md
 
-I have only been using Codex seriously for about a month, mostly after GPT-5.4 made it feel much more usable to me. So this is not a "five years of battle-tested wisdom" article. It is a much simpler observation: Codex got good for me the moment I stopped treating it like another fancy prompt box and started giving it stable instructions up front.
-
-OpenAI has both Codex CLI and the Mac app. Both work with the same general idea for me: persistent instructions, `AGENTS.md`, repo rules, and an agent that starts with my development patterns already loaded. I prefer the Mac app because it is simply much nicer to live in than another terminal window.
-
-Codex CLI already does this part well. The Mac app gives me a prettier and more pleasant shell around the same underlying Codex workflow. I still care about the same persistent development patterns. Strict typing, minimal diffs, explicit errors, no random fallbacks, docstrings in code instead of scattered explanations. I do not want to teach Codex that from scratch in every new task. I want that baseline there from the start.
+I use Codex custom instructions so it starts each session with my coding defaults. I keep those in `~/.codex/AGENTS.md` and put project-specific rules in the repository's `AGENTS.md`. The npm and pnpm example below is how I check which rules Codex follows.
 
 ## Where Codex Custom Instructions Actually Live
 
@@ -33,19 +29,12 @@ On my Mac, I open **Settings → Personalization** to edit the personal instruct
 
 ![Codex app custom instructions and personal AGENTS.md for global coding rules](/articles/codex-personalization-custom-instructions.jpg)
 
-### A quick check with npm and pnpm
+## A quick check with npm and pnpm
 
-In your personal `~/.codex/AGENTS.md`, set a default for JavaScript projects.
-
-```markdown
-- Use npm for JavaScript projects unless the project specifies a different package manager.
-```
-
-In `AGENTS.md` at the root of a Git repository, set the package manager and test command for that project.
+Use a scratch JavaScript Git repository with no repository instructions. In your personal `~/.codex/AGENTS.md`, set a default for JavaScript projects.
 
 ```markdown
-- Use pnpm as the package manager for this project.
-- Run tests with `pnpm test`.
+- Use npm for JavaScript projects.
 ```
 
 With the Codex CLI signed in, run this from the repository root. [Codex CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-exec)
@@ -55,9 +44,24 @@ codex exec --sandbox read-only \
   'Using the loaded instructions, summarize the package manager and test command for this repository. Do not run any commands.'
 ```
 
-**Expected behavior.** Codex should report `pnpm` as the package manager and `pnpm test` as the test command. If you edit either file after a session starts, start a new session from the repository root to load the changes.
+Codex should report `npm` as the package manager. Now add an `AGENTS.md` file at the repository root with these instructions.
+
+```markdown
+- Use pnpm as the package manager for this project.
+- Run tests with `pnpm test`.
+```
+
+Run the same command again. Codex should now report `pnpm` as the package manager and `pnpm test` as the test command. Each `codex exec` starts a new session, so it reads the instruction files again.
 
 `AGENTS.md` gives Codex development guidance. The separate [`.rules` feature](https://learn.chatgpt.com/docs/agent-configuration/rules) controls which commands Codex can run outside the sandbox.
+
+## Why I Use Custom Instructions
+
+I have only been using Codex seriously for about a month, mostly after GPT-5.4 made it feel much more usable to me. So this is not a "five years of battle-tested wisdom" article. It is a much simpler observation: Codex got good for me the moment I stopped treating it like another fancy prompt box and started giving it stable instructions up front.
+
+OpenAI has both Codex CLI and the Mac app. Both work with the same general idea for me: persistent instructions, `AGENTS.md`, repo rules, and an agent that starts with my development patterns already loaded. I prefer the Mac app because it is simply much nicer to live in than another terminal window.
+
+Codex CLI already does this part well. The Mac app gives me a prettier and more pleasant shell around the same underlying Codex workflow. I still care about the same persistent development patterns. Strict typing, minimal diffs, explicit errors, no random fallbacks, docstrings in code instead of scattered explanations. I do not want to teach Codex that from scratch in every new task. I want that baseline there from the start.
 
 ## The Codex Rules I Actually Want Loaded Everywhere
 
